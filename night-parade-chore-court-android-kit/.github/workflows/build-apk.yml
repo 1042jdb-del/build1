@@ -1,0 +1,253 @@
+name
+:
+Build Android APK
+
+Copy path
+
+on
+:
+
+Copy path
+workflow_dispatch
+:
+null
+
+Copy path
+
+push
+:
+
+Copy path
+
+branches
+:
+
+Copy path
+0
+:
+main
+
+Copy path
+1
+:
+master
+
+Copy path
+
+jobs
+:
+
+Copy path
+
+build-debug-apk
+:
+
+Copy path
+runs-on
+:
+ubuntu-latest
+
+Copy path
+
+steps
+:
+
+Copy path
+
+0
+:
+
+Copy path
+name
+:
+Checkout repository
+
+Copy path
+uses
+:
+actions/checkout@v4
+
+Copy path
+
+1
+:
+
+Copy path
+name
+:
+Verify www/index.html is not placeholder
+
+Copy path
+run
+:
+if grep -q "night-parade-placeholder" www/index.html; then echo "::error::Replace www/index.html with your downloaded visual_chore_chart.html before running the build." exit 1 fi
+
+Copy path
+
+2
+:
+
+Copy path
+name
+:
+Set up Node.js
+
+Copy path
+uses
+:
+actions/setup-node@v4
+
+Copy path
+
+with
+:
+
+Copy path
+node-version
+:
+22
+
+Copy path
+
+3
+:
+
+Copy path
+name
+:
+Set up Java (JDK 21)
+
+Copy path
+uses
+:
+actions/setup-java@v4
+
+Copy path
+
+with
+:
+
+Copy path
+distribution
+:
+temurin
+
+Copy path
+java-version
+:
+21
+
+Copy path
+
+4
+:
+
+Copy path
+name
+:
+Install dependencies
+
+Copy path
+run
+:
+npm install
+
+Copy path
+
+5
+:
+
+Copy path
+name
+:
+Generate Android project (if missing)
+
+Copy path
+run
+:
+if [ ! -d "android" ]; then npx cap add android fi
+
+Copy path
+
+6
+:
+
+Copy path
+name
+:
+Sync Capacitor web bundle
+
+Copy path
+run
+:
+npx cap sync android
+
+Copy path
+
+7
+:
+
+Copy path
+name
+:
+Generate Android launcher icons and splash
+
+Copy path
+run
+:
+npx @capacitor/assets generate --android || true
+
+Copy path
+
+8
+:
+
+Copy path
+name
+:
+Build Debug APK
+
+Copy path
+working-directory
+:
+android
+
+Copy path
+run
+:
+chmod +x gradlew ./gradlew assembleDebug --no-daemon
+
+Copy path
+
+9
+:
+
+Copy path
+name
+:
+Upload app-debug.apk Artifact
+
+Copy path
+uses
+:
+actions/upload-artifact@v4
+
+Copy path
+
+with
+:
+
+Copy path
+name
+:
+night-parade-chore-court-debug-apk
+
+Copy path
+path
+:
+android/app/build/outputs/apk/debug/app-debug.apk
+
+Copy path
+if-no-files-found
+:
+error
