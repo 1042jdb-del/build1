@@ -1,0 +1,25 @@
+{
+  "name": "night-parade-chore-court",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Night Parade // Chore Court \u2014 Capacitor Android wrapper & PWA kit",
+  "scripts": {
+    "check:html": "node -e \"const fs=require('fs');const html=fs.readFileSync('www/index.html','utf8');if(html.includes('night-parade-placeholder')){console.error('ERROR: Replace www/index.html with your downloaded visual_chore_chart.html before building.');process.exit(1);}console.log('OK: www/index.html verified.');\"",
+    "cap:add": "npm run check:html && npx cap add android",
+    "cap:sync": "npm run check:html && npx cap sync android",
+    "cap:assets": "npx @capacitor/assets generate --android",
+    "cap:open": "npx cap open android",
+    "apk:debug": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest",
+    "@capacitor/android": "latest",
+    "@capacitor/local-notifications": "latest",
+    "@capacitor/haptics": "latest",
+    "@capacitor/status-bar": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest",
+    "@capacitor/assets": "latest"
+  }
+}
